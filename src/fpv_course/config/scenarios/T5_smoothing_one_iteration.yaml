@@ -1,0 +1,7 @@
+name: T5_smoothing_one_iteration
+description: Path smoothing study, mode one_iteration (same conditions as T3)
+static_obstacles:
+  - {name: static_box, x: -2.3, y: -0.25, size: [0.6, 0.6, 3.0]}
+dynamic_obstacles: []
+overrides:
+  - planner.smoothing=one_iteration

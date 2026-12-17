@@ -1,0 +1,10 @@
+name: T4_dynamic
+description: Obstacle appears on the way to P1 1 s after the move to the waypoint starts
+static_obstacles: []
+dynamic_obstacles:
+  - name: dynamic_box
+    x: -3.0
+    y: -0.3
+    size: [0.4, 0.4, 3.0]
+    trigger: {event: navigate_start, index: 1, delay: 1.0}
+overrides: []

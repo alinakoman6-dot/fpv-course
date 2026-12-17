@@ -1,0 +1,116 @@
+variant: 9
+student: "Alina Koman, IR-33"
+
+route:
+  file: routes/R09.yaml
+  x_sign: -1.0
+  y_sign: -1.0
+
+world:
+  name: maze
+  sdf: ../worlds/fpv_arena.sdf
+  spawn: [0.0, 0.0, 0.2]
+
+frames:
+  map: map
+  base: base_link
+  pose_source: tf
+  command_frame: map
+
+topics:
+  odometry: /odometry
+  scan: /scan
+  map: /map
+  status: /ap/v1/status
+  cmd_vel: /ap/v1/cmd_vel
+  goal: /fpv/goal
+  path: /fpv/path
+  nav_cmd: /fpv/cmd_vel_nav
+  planner_status: /fpv/planner_status
+  follower_status: /fpv/follower_status
+  safety: /fpv/safety
+  mission_state: /fpv/mission_state
+  events: /fpv/events
+  inflated_map: /fpv/inflated_map
+
+services:
+  prearm: /ap/v1/prearm_check
+  mode: /ap/v1/mode_switch
+  arm: /ap/v1/arm_motors
+  takeoff: /ap/v1/experimental/takeoff
+
+planner:
+  algorithm: C
+  safety_margin: 0.8
+  planning_resolution: 0.1
+  occupied_threshold: 65
+  allow_unknown: true
+  unknown_cost: 2.0
+  smoothing: until_converged
+  max_smoothing_iterations: 100
+  start_snap_radius: 1.0
+  goal_snap_radius: 0.6
+  block_check_margin: 0.7
+  turn_threshold_deg: 1.0
+  controller:
+    retry_interval: 0.5
+    replan_delay: 1.0
+    urgent_distance: 2.0
+    blocked_replan_interval: 1.0
+    goal_change_epsilon: 0.001
+
+follower:
+  rate: 20.0
+  max_speed: 0.7
+  min_speed: 0.1
+  kp: 0.8
+  switch_radius: 0.25
+  arrive_radius: 0.08
+  corner_slowdown: 0.6
+  slowdown_distance: 0.8
+  stop_distance: 0.6
+  sector_half_angle_deg: 35.0
+  sensor_yaw_offset: 0.0
+  min_valid_range: 0.2
+
+safety:
+  rate: 10.0
+  odom_timeout: 1.0
+  scan_timeout: 1.0
+  map_timeout: 5.0
+  pose_timeout: 1.0
+  status_timeout: 0.0
+  critical_distance: 0.35
+  warn_distance: 0.6
+  require_map: true
+
+mission:
+  rate: 10.0
+  altitude: 1.5
+  altitude_reached_margin: 0.2
+  tolerance: 0.2
+  hold_time: 0.5
+  waypoint_pause: 1.0
+  stabilize_time: 3.0
+  ready_timeout: 120.0
+  prearm_retries: 30
+  prearm_retry_interval: 2.0
+  service_timeout: 10.0
+  takeoff_timeout: 40.0
+  segment_timeout: 120.0
+  mission_timeout: 900.0
+  landing_timeout: 60.0
+  cmd_timeout: 0.5
+  no_path_timeout: 10.0
+  obstacle_hold_timeout: 8.0
+  altitude_kp: 0.5
+  max_vertical_speed: 0.3
+
+mapping:
+  resolution: 0.05
+  bounds: [-12.0, 3.0, -5.0, 5.0]
+  publish_rate: 2.0
+
+logging:
+  directory: logs
+  telemetry_rate: 10.0

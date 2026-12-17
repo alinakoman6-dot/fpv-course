@@ -1,0 +1,5 @@
+name: T2_nominal
+description: Full flight along route R09 without extra obstacles
+static_obstacles: []
+dynamic_obstacles: []
+overrides: []

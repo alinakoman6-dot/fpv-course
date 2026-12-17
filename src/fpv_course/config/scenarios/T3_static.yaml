@@ -1,0 +1,6 @@
+name: T3_static
+description: Static obstacle on the start -> P1 line, created before takeoff
+static_obstacles:
+  - {name: static_box, x: -2.3, y: -0.25, size: [0.6, 0.6, 3.0]}
+dynamic_obstacles: []
+overrides: []
